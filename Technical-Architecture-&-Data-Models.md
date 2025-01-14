@@ -1,34 +1,45 @@
-This section provides an overview of the technical architecture of Lifestyle Hub and describes the key data models that underpin the system. Our architecture is designed to be scalable, secure, and maintainable to support our growing platform—from initial MVP features to future enhancements.
+This section provides an overview of the technical architecture of Lifestyle Hub and describes the key data models that underpin our platform. Our goal is to build a scalable, secure, and maintainable system that supports our dynamic feature set—from event scheduling and in-app chat to advanced monetization—while remaining agile for future enhancements.
 
 ---
 
 ## 1. High-Level Architecture
 
 ### 1.1 Platform Overview
-Lifestyle Hub is built as a mobile-first, cloud-hosted platform with a modular architecture. The key components include:
+Lifestyle Hub is built as a mobile-first, cloud-hosted platform leveraging **Supabase** as our backend service. Our architecture comprises the following key components:
 
 - **Client Applications:**  
-  - Native iOS and Android apps (or cross-platform frameworks like React Native/Flutter) for a seamless mobile experience.
-  - A web portal (if applicable) for administrative tasks and extended user interaction.
+  - Mobile apps for iOS and Android (using frameworks like React Native or Flutter).
+  - A web portal (if applicable) for administrative tasks and extended user interactions.
 
-- **Backend Services:**  
-  - **API Gateway:** Manages client requests and routes them to appropriate services.
-  - **Microservices:** Modular services handling distinct functions such as user management, activity/event management, chat, payments, and notifications.
-  - **Real-Time Services:** Utilizes technologies like WebSockets or Firebase Realtime Database for in-app chat and live event updates.
+- **Backend Services with Supabase:**  
+  - **Supabase Database:**  
+    - Powered by PostgreSQL, it stores structured data such as user profiles, activities, events, and payment details.
+  - **Realtime Subscriptions:**  
+    - Supabase’s realtime capabilities are used to drive in-app chat, live updates for events, and dynamic notifications.
+  - **Authentication & Security:**  
+    - Supabase provides robust authentication (JWT, social logins) and authorization, ensuring secure access.
+  - **Storage & API:**  
+    - Manage file storage (for images, videos, documents) and a fully RESTful API for client-server interaction.
   
-- **Data Storage:**  
-  - A combination of relational (SQL) and NoSQL databases to store structured (e.g., user profiles, events) and unstructured data (e.g., chat messages, media).
-  - Caching layer (e.g., Redis) for performance improvements.
-
-- **Third-Party Integrations:**  
-  - Payment gateways for processing local (Yape, Plin) and global transactions.
-  - Optional external integrations (e.g., WhatsApp Business API for minimal bridging, if implemented).
+- **Additional Third-Party Services:**
+  - **Payment Gateways:**  
+    - We integrate external payment processors to handle local (Yape, Plin) and global payment methods.
+  - **Optional Integrations:**  
+    - Tools like the WhatsApp Business API (for minimal bridging) may be added during later phases.
 
 ---
 
-## 2. Data Models
+## 2. Data Storage & Models
 
-### 2.1 Core Entities
+### 2.1 Data Storage with Supabase
+- **PostgreSQL Database:**  
+  Our primary data storage is Supabase’s PostgreSQL database, which provides robust, relational data storage with advanced querying capabilities.
+- **Realtime & Caching:**  
+  Supabase’s realtime subscriptions enable live updates for chat and events, while a caching layer (e.g., Redis) may be implemented for performance enhancements if necessary.
+- **File Storage:**  
+  Supabase Storage manages media assets (photos, videos, documents) uploaded by users during activities and events.
+
+### 2.2 Core Data Models
 
 #### User
 - **Attributes:**  
@@ -38,49 +49,49 @@ Lifestyle Hub is built as a mobile-first, cloud-hosted platform with a modular a
   - `bio`  
   - `location` (with privacy settings)  
   - `joined_hubs`: List of Hubs the user is associated with  
-  - `communities`: List of Communities or Groups the user belongs to  
-  - `privacy_preferences` (field-level toggles)
-
+  - `communities`: List of Communities/Groups the user belongs to  
+  - `privacy_preferences`
+  
 #### Hub
 - **Attributes:**  
   - `hub_id`  
   - `name` (e.g., Soccer, Volleyball)  
   - `description`  
   - `global_stats` (aggregated performance metrics)  
-  - `communities` (list of Communities under this Hub)  
+  - `communities`: List of Communities under the Hub  
   - `featured_events` (optional)
-
+  
 #### Community / Group
 - **Attributes:**  
   - `community_id`  
   - `name` (e.g., Lima Soccer Community, Mark's Friends Group)  
-  - `parent_hub_ids` (one or more associated Hubs, if any)  
+  - `parent_hub_ids` (if applicable; a community may belong to one or multiple Hubs)  
   - `member_list`  
-  - `events` (list of associated event IDs)  
+  - `events`: List of associated event IDs  
   - `privacy` (public or private)  
   - `description`
-
-#### Activity/Event
+  
+#### Activity / Event
 - **Attributes:**  
   - `activity_id` or `event_id`  
   - `title`  
   - `description`  
   - `type` (Activity or Event)  
-  - `start_time`, `end_time` (for single or multi-session events)  
+  - `start_time`, `end_time`  
   - `location` (address or geolocation data)  
   - `capacity`  
   - `visibility` (private, group-only, public, or Hub-published)  
-  - `resources` (if applicable, list of required items)  
-  - `payment_details` (if the event requires a fee)  
-  - `hub_tag` (if linked to a specific Hub)  
+  - `resources` (list, if applicable)  
+  - `payment_details`  
+  - `hub_tag`  
   - `community_id` (if created within a community)
   
 #### Chat & Communication
 - **Attributes:**  
   - `chat_id`  
-  - `associated_activity_id` or `community_id` (if the chat is linked to an event or group)  
-  - `messages`: List of message objects (each containing sender ID, message content, timestamp, and optional media)
-
+  - `associated_activity_id` or `community_id`  
+  - `messages`: An array of message objects (each with sender ID, content, timestamp, and media if applicable)
+  
 #### Payment Transaction
 - **Attributes:**  
   - `transaction_id`  
@@ -93,53 +104,64 @@ Lifestyle Hub is built as a mobile-first, cloud-hosted platform with a modular a
 
 ---
 
-## 3. Scalability & Performance Considerations
+## 3. Scalability & Performance
 
 ### 3.1 Scalability
-- **Modular Architecture:**  
-  - Microservices design allows individual components (e.g., chat, payments) to scale independently based on user load.
+- **Modular Architecture with Supabase:**  
+  - Supabase’s microservices approach (via PostgreSQL and realtime subscriptions) allows each component to scale as needed.
 - **Database Scaling:**  
-  - Use of read replicas for relational databases and sharding for NoSQL systems as needed.
-- **Caching Strategies:**  
-  - Employ caching (e.g., Redis) to reduce response times for frequently accessed data such as activity listings and user profiles.
+  - Use Supabase’s built-in replication and partitioning strategies for PostgreSQL, along with potential caching layers.
+- **Load Balancing:**  
+  - Utilize load balancers to distribute incoming API calls and ensure high availability.
 
 ### 3.2 Performance
-- **Real-Time Data:**  
-  - Implement WebSockets or Firebase for real-time communication in chat and event updates.
-- **Load Balancing:**  
-  - Use load balancers to manage incoming traffic and ensure high availability.
+- **Realtime Updates:**  
+  - Supabase Realtime enables low-latency chat and notification systems.
+- **Efficient Querying:**  
+  - Advanced SQL capabilities combined with proper indexing ensure efficient data retrieval.
 - **Monitoring:**  
-  - Deploy performance monitoring tools (e.g., New Relic, Datadog) to track API response times, error rates, and user engagement metrics.
+  - Tools (such as Supabase's built-in metrics or external services like Datadog) track API performance and error rates.
 
 ---
 
 ## 4. Security & Compliance
 
-- **Authentication & Authorization:**  
-  - Utilize industry-standard protocols (OAuth2, JWT) for secure user authentication.
-- **Data Encryption:**  
-  - Encrypt sensitive data both at rest and in transit.
+### 4.1 Secure Authentication & Authorization
+- **Supabase Auth:**  
+  - Provides secure, JWT-based authentication along with social login options.
+- **Access Controls:**  
+  - Enforce role-based access control (RBAC) for sensitive functions and data.
+
+### 4.2 Data Protection
+- **Encryption:**  
+  - All sensitive data is encrypted in transit and at rest.
+- **Compliance:**  
+  - Adhere to relevant data protection regulations (e.g., GDPR, PCI DSS for payment data).
+
+### 4.3 Payment Security
+- **Third-Party Payment Gateways:**  
+  - Leverage secure payment processors to handle transactions, reducing the burden on our systems.
 - **PCI-DSS Compliance:**  
-  - Ensure payment processing adheres to PCI-DSS standards.
-- **Privacy Controls:**  
-  - Robust settings allow users to control data visibility, location sharing, and more.
+  - Ensure that all payment processing meets standard compliance measures.
 
 ---
 
 ## 5. Future Enhancements
 
 - **Enhanced Analytics:**  
-  - Develop deeper analytics dashboards for premium users, including user activity trends and performance metrics.
-- **AI Integration:**  
-  - Implement AI-driven recommendations for events, personalized notifications, and predictive load balancing.
-- **Additional Payment Options:**  
-  - Expand integration to support more global payment methods as the user base grows.
+  - Develop richer dashboards and real-time reporting tools to monitor platform performance and user engagement.
+- **AI-Driven Recommendations:**  
+  - Utilize AI to provide personalized event suggestions and optimize resource allocation.
+- **Expanded Payment Options:**  
+  - As we grow internationally, integrate additional regional payment methods.
+- **Real-Time Collaboration:**  
+  - Future updates may include collaborative event planning with simultaneous editing.
 
 ---
 
 ## 6. Conclusion
 
-The Technical Architecture & Data Models of Lifestyle Hub form the backbone of a scalable, secure, and efficient platform that supports our vision of transforming real-world engagement. By designing a modular system with robust data models and clear integration pathways, we ensure that Lifestyle Hub can evolve rapidly while maintaining high performance and security standards.
+The Technical Architecture & Data Models for Lifestyle Hub, built on Supabase, form the backbone of our scalable, secure, and high-performance platform. By leveraging Supabase’s powerful features—such as PostgreSQL, realtime subscriptions, and robust authentication—we can efficiently support our dynamic ecosystem of user profiles, Hubs, Communities, activities, and events. Our modular design ensures that as our platform grows, we can continue to deliver fast, secure, and reliable service while expanding our feature set.
 
-*For detailed implementation and further technical specifications, please refer to our [Changelog/Version-Control](Changelog/Version-Control) and [Decision Log](Decision-Log) pages.*
+*For detailed implementation specifics, please refer to our [Changelog/Version-Control](Changelog/Version-Control) and [Decision Log](Decision-Log) pages for the latest updates on architecture decisions.*
 
