@@ -71,7 +71,22 @@ Provide a guided, frictionless experience that welcomes new users, communicates 
 
 - **Visual User Flow Chart:**  
   - Include a diagram that maps out the entire user journey—from launching the app, signing up, setting up a profile, selecting interests, to exploring activities and joining groups.
-  - *(Link to detailed diagram in our repository or attach an image here.)*
+  - flowchart TD
+    A[Launch App] --> B[Splash Screen<br/>(Brand Logo & Tagline)]
+    B --> C[Get Started Button]
+    C --> D[Sign-Up Options<br/>(Email / Phone OTP / Social Login)]
+    D --> E[User Registration Successful]
+    E --> F[Basic Profile Setup<br/>(Name, Optional Photo, Bio)]
+    F --> G[Location Permission Request<br/>(Explain for local events)]
+    G --> H[Interest Selection<br/>(Choose Soccer, Volleyball, Tennis, Surf, Running)]
+    H --> I[Optional: Skip Interest Selection]
+    I --> J[Onboarding Tutorial<br/>(Guided tooltips & feature overview)]
+    J --> K[Welcome Screen<br/>("Welcome to Lifestyle Hub!")]
+    K --> L[Home/Explore Screen<br/>(Personalized Feed, Recommended Events)]
+    L --> M[Discover & Join Activities<br/>(Create or Join an Event)]
+    M --> N[Explore Groups & Communities<br/>(For deeper engagement)]
+    N --> O[Dashboard & Notifications<br/>(Ongoing engagement & updates)]
+
 
 - **Screen Mockups:**  
   - Provide wireframes or high-fidelity mockups of each step.  
