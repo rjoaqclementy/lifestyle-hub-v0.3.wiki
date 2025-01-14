@@ -62,8 +62,33 @@ Lifestyle Hub is designed to be a **holistic lifestyle companion** that empowers
 ### 4.3 Adaptive Activity & Event Management
 - **Activity Builder:** A powerful, adaptive system that allows users to create any type of activity—from a simple movie night to a multi-session soccer game—with both a Quick Mode (minimal fields) and an Advanced Mode (a visual, canvas-like editor with card-based components).
   *(See DEC-003 for the Activity Builder design.)*
-- **Event Manager:** For complex, multi-session gatherings, offering scheduling of sub-activities, role assignments, and integrated payment tools.
-- **Highlights:** Capture memorable moments and achievements that feed back into user profiles and Hub statistics.
+- **Event Builder:** Designed for organizing more complex, multi-session gatherings (e.g., tournaments, multi-day workshops, festivals) that require a higher level of coordination.
+  - **Core Features:**
+    - **Multi-Session Scheduling:** Ability to add, edit, and display multiple dates or phases (e.g., group stages, finals).
+    - **Role Assignments:** Options to designate roles such as organizers, volunteers, or facilitators for each sub-event.
+    - **Advanced Communication & Resource Tracking:** Integration with payment gateways, budgeting tools, and detailed capacity management.
+- **Activity Manager:** To oversee a live, single-session activity in real-time, allowing the organizer and participants to coordinate changes on the fly.
+  - **Core Features:**
+    - **Real-Time Updates:** Live notifications on attendance changes, resource adjustments, or location shifts.
+    - **Attendance & Check-In:** Tool to mark participants as they arrive, manage waitlists, and update status.
+    - **Communication:** Integration with in-app chat or a dedicated activity discussion thread.
+- **Event Manager:** To support the management of complex, multi-session or extended events that involve various sub-activities or tracks.
+  - **Core Features:**
+    - **Consolidated Schedule:** Manage multiple timelines or phases from one interface.
+    - **Role & Task Assignment:** Allocate roles to different staff or volunteers for various sub-events.
+    - **Integrated Communication Channels:** Separate chats for different sessions, announcements for all participants, and update tracking for changes during the event.
+- **Activity Highlights:** Capture and share memorable moments or achievements from a single-session activity.
+  - **Core Features:**
+    - **Manual & Automated Capture:** Users can upload photos, videos, and comments during or after the activity.
+    - **Contextual Tagging:** Highlights are tagged with event details so they can appear on participant profiles and in Hub-specific feeds.
+    - **Integration with Statistics:** If the activity is linked to a Hub (e.g., Soccer Hub), highlights feed into overall performance or achievement records.
+- **Event Highlights:** Serve as a repository for capturing the key moments, outcomes, and performance metrics of complex, multi-session events.
+  - **Core Features:**
+    - **Segmented Highlight Reels:** Ability to capture and organize highlights for each sub-activity or phase (e.g., “Quarterfinal highlights,” “Final match recap”).
+    - **Comprehensive Summaries:** Collate data such as attendance statistics, scores, or user-generated feedback into a final event summary.
+    - **Public & Private Sharing Options:** Depending on the event’s privacy settings, highlights can be displayed on public Hub feeds or kept exclusively for registered participants.
+
+---
 
 ### 4.4 Holistic Lifestyle Dashboard
 - **Personal Dashboard:** Each user has a private area where upcoming events, personal stats, and lifestyle goals are aggregated, helping them maintain balance and avoid scheduling conflicts.
@@ -120,4 +145,6 @@ Lifestyle Hub is more than a scheduling tool; it’s a movement to reinvent how 
 *For detailed decision records, please see the [Decision Log](Decision-Log) page. For a history of changes, refer to [Changelog/Version Control](Changelog/Version-Control).*
 
 Thank you for being part of this journey—we’re excited to build a platform that transforms how people live, connect, and thrive.
+
+
 
