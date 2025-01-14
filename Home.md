@@ -1,83 +1,74 @@
 # Lifestyle Hub Documentation – Overview
 
-Welcome to the official **Lifestyle Hub Documentation** wiki. This is your one-stop resource for everything you need to know about our platform—from our vision, core concepts, and feature set to user flows, technical architecture, monetization strategies, and our product roadmap.
+Welcome to the official **Lifestyle Hub Documentation**! This Wiki is your central resource for everything about our platform—from our visionary mission and core concepts to detailed feature specifications, user flows, technical architecture, and our MVP roadmap. Our goal is to build an all-in-one solution for discovering, creating, managing, and monetizing real-world activities that foster genuine community connections.
 
 ---
 
-## 1. Introduction & Vision
+## 1. Our Vision & Philosophy
 
-**Lifestyle Hub** is an all-in-one platform designed to help users discover, create, manage, and monetize activities and events.  
-Our platform unifies diverse interests under one roof by organizing events not only by type (e.g., Soccer, Volleyball, Tennis, Surf, Running) but also through a unique **Hub and Community** structure.  
-- **Mission:** Transform city life by enabling real-world engagement and healthier lifestyles.
-- **Core Philosophy:**  
-  - *Real over Artificial:* Prioritize genuine interactions and achievements.  
-  - *Natural over Forced:* Let community growth flow organically.  
-  - *Local over Virtual:* Focus on real-life interactions while harnessing global insights.  
-  - *Value over Vanity:* Deliver measurable benefits that enhance your daily life.
+**Lifestyle Hub** is not just an event organizer—it’s an ecosystem that empowers you to live, connect, and thrive through a variety of activities. Our platform unifies:
 
----
+- **Interests & Hubs:** With initial focus on Soccer, Volleyball, Tennis, Surf, and Running (with the ability to expand into any interest), each Hub is a global super-community where users can track progress, share tips, and join localized communities.
+- **Communities & Groups:** Flexible in structure, communities can exist independently or across multiple Hubs, while groups can serve as intimate, people-first circles for your closest friends.
+- **Value & Authenticity:** We prioritize “Real over Artificial,” “Natural over Forced,” “Local over Virtual,” and “Value over Vanity.”
 
-## 2. Documentation Structure
-
-This wiki is organized to provide clear guidance for every aspect of Lifestyle Hub:
-
-- **[Introduction & Vision](Introduction-&-Vision)**
-  - Overall mission and brand philosophy.
-- **[Core Concepts](Core-Concepts)**
-  - Detailed definitions of Hubs, Communities, and Groups.
-  - How communities can exist independently or span multiple Hubs.
-- **[Activity & Event Systems](Activity-&-Event-Systems)**
-  - Adaptive Activity Builder & Event Builder, Manager tools, and Highlights.
-- **[Onboarding & User Flows](Onboarding-&-User-Flows)**
-  - User journey from sign-up to full app engagement.
-- **[Chat & Communication](Chat-&-Communication)**
-  - In-app chat features, notifications, and optional integrations.
-- **[Monetization & Payment](Monetization-&-Payment)**
-  - Revenue streams, payment integrations, and cancellation policies.
-- **[Moderation & Community Guidelines](Moderation-&-Community-Guidelines)**
-  - Code of conduct, reporting systems, and admin tools.
-- **[Technical Architecture & Data Models](Technical-Architecture-&-Data-Models)**
-  - High-level technical overview, data structures, scalability, etc.
-- **[MVP Roadmap & Phases](MVP-Roadmap-&-Phases)**
-  - Phases of development and key milestones.
-- **[Decision Log](Decision-Log)**
-  - Finalized design decisions, with cross-references.
-- **[Changelog/Version Control](Changelog/Version-Control)**
-  - Document revision history and major updates.
+Our mission is to transform city life by making it easier and more fun to engage in real activities—improving your health, social connections, and overall lifestyle.
 
 ---
 
-## 3. How to Use This Documentation
+## 2. How to Use This Documentation
 
-### For Developers:
-- Refer to **Technical Architecture & Data Models** and **MVP Roadmap** for implementation details.
-- Check the **Decision Log** to understand the rationale behind key choices.
+This wiki is organized into clear sections to help every team member quickly find the information they need:
 
-### For Designers:
-- Review **Onboarding & User Flows** and **Activity & Event Systems** for UI/UX guidelines.
-- Use the provided screen mockups and flow diagrams (available in separate linked pages).
+- **[Introduction & Vision](Introduction-&-Vision):** Our mission, brand positioning, and core philosophy.
+- **[Core Concepts](Core-Concepts):** In-depth definitions of Hubs, Communities, and Groups—and how they interrelate.
+- **[Activity & Event Systems](Activity-&-Event-Systems):** Detailed descriptions of our adaptive Activity Builder, Event Builder, and real-time management tools.
+- **[Onboarding & User Flows](Onboarding-&-User-Flows):** Step-by-step user journeys covering sign-up, interest selection, and returning user flows.
+- **[Chat & Communication](Chat-&-Communication):** Our in-app chat system and notification strategies (including our minimal WhatsApp integration).
+- **[Monetization & Payment](Monetization-&-Payment):** Revenue models, payment integrations, and pricing strategies.
+- **[Moderation & Community Guidelines](Moderation-&-Community-Guidelines):** Rules, reporting mechanisms, and admin tools to ensure a safe, respectful environment.
+- **[Technical Architecture & Data Models](Technical-Architecture-&-Data-Models):** High-level system architecture, data structures, and scalability considerations.
+- **[MVP Roadmap & Phases](MVP-Roadmap-&-Phases):** Our phased approach to development, key milestones, and future enhancements.
+- **[Decision Log](Decision-Log):** Our official record of all key design decisions (with references).
+- **[Changelog/Version Control](Changelog/Version-Control):** A log of documentation updates and major changes.
 
-### For Marketers & Community Managers:
-- Study the **Introduction & Vision** and **Core Concepts** to grasp our unique value proposition.
-- Familiarize yourself with the **Monetization** and **Moderation** sections to align communication strategies.
-
----
-
-## 4. How Decisions Are Tracked
-
-Please refer to our **[Decision Log](Decision-Log)** page for detailed notes on each major decision (such as how communities can exist in multiple Hubs, our chat integration strategy, etc.). Each section in this documentation contains inline references (e.g., “See DEC-001”) to ensure consistency across the entire platform.
+> **Note:** Throughout this documentation, you’ll see inline references like **(See DEC-001)**—these link back to our Decision Log, ensuring that every key detail is officially recorded and can be easily revisited.
 
 ---
 
-## 5. What’s Next?
+## 3. Navigation & Visual Structure
 
-Our documentation is continuously updated. Current priorities include:
-- Completing detailed user flows for onboarding and event creation.
-- Refining the Activity & Event Builder (with advanced “canvas” options).
-- Finalizing technical architecture details for scalability.
+Our documentation is designed to be **intuitive**:
 
-Keep checking the **Changelog/Version Control** page for updates.
+- **Quick Navigation:** Use the sidebar (or page links) to jump between sections.
+- **Visual Flow:** Each section includes diagrams, mockups, and tables where applicable. For instance, our Onboarding & User Flows page features flowcharts that detail each step from sign-up to home screen.
+- **Decision Tracking:** A constant reminder of our decision log ensures every updated detail is traceable. This transparency helps prevent conflicting information and ensures all team members are aligned.
+- **Versioning:** Our Changelog provides a historical record so you can always reference what has changed and why.
 
 ---
 
-*Thank you for exploring Lifestyle Hub's documentation. Together, we’re building a platform that transforms how people live, connect, and play.*
+## 4. What’s Next?
+
+Our documentation is a living resource. As we advance into development and refine features, this wiki will be continually updated. Right now, our priorities include:
+- Finalizing detailed onboarding flows and user journey diagrams.
+- Completing specifications for our Activity Builder system (including both Quick and Advanced modes).
+- Rolling out our basic in-app chat with integrated payment options for event sign-ups.
+- Gathering user feedback from our initial soccer communities in Lima.
+
+---
+
+## 5. Continuous Improvement
+
+Our approach is iterative. We hold regular reviews where:
+- **Team Members** (design, dev, marketing) provide feedback.
+- **Decision Log** entries are updated as new insights arise.
+- **Version Control** ensures everyone stays in sync.
+
+By ensuring clear documentation now, we pave the way for a smoother development process and a more innovative, user-centric product.
+
+---
+
+*Thank you for exploring the Lifestyle Hub Documentation. Together, we’re building a platform that redefines how people live, connect, and engage with real-world activities. Please use the sidebar links to navigate through the sections and refer to the Decision Log for all finalized design decisions.*
+
+---
+
