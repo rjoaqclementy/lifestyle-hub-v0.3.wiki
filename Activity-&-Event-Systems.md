@@ -79,7 +79,7 @@ Each module is designed to be adaptive—simple for casual meetups and scalable 
 
 - **Key Features:**
   - **Media Capture:** Allow users to upload photos, videos, and quick notes during or after the activity.
-  - **Contextual Tagging:** Automatically attach event details to each highlight (time, location, participant count).
+  - **Contextual Tagging:** Automatically attach activty details to each highlight (time, location, participant count).
   - **Integration with Stats:** When linked to a Hub, these highlights feed into performance summaries and user profiles.
 
 ---
