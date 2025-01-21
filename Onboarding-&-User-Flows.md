@@ -1,126 +1,142 @@
-This section details the onboarding process and user flows for Lifestyle Hub. It outlines every step a new or returning user experiences—from signing up to exploring features and engaging with activities—ensuring a smooth, engaging, and intuitive entry into our platform.
+# Onboarding & User Flows
+
+This section details the onboarding process and key user flows for Lifestyle Hub, outlining every step a new or returning user experiences—from signing up and customizing profiles, to discovering Hubs and Communities. By ensuring a smooth, engaging entry, we help users see the **holistic** value of our platform from day one.
 
 ---
 
 ## 1. Overview
 
 **Objective:**  
-Provide a guided, frictionless experience that welcomes new users, communicates our value proposition immediately, and directs them toward meaningful engagement with our key features. This includes clear sign-up procedures, interest selection, and seamless transitions into the platform’s various functionalities.
+Deliver a **guided, frictionless** onboarding that:
+1. Quickly communicates our **value proposition** (Hubs, Communities, the Lifestyle Dashboard, and more).
+2. Captures minimal but **vital** user info for personalized recommendations.
+3. Allows users to set or skip optional preferences (like location or philanthropic interests), ensuring flexibility.
 
 **Key Goals:**
-- **Rapid Onboarding:** Users complete the initial process quickly (ideally under two minutes).
-- **Clear Value Communication:** Early screens highlight our unique Hubs and how they empower users.
-- **Customization & Flexibility:** Users can set up their profile with minimal required information and choose interests (e.g., Soccer, Volleyball, Tennis, Surf, Running) to tailor their experience.
-- **Smooth Transition:** New users are guided to the Home/Explore screens and the Activity Builder promptly.
+- **Rapid Onboarding**: Target under two minutes for essential steps.
+- **User Empowerment**: Clear steps, easy error recovery, optional deeper profile details (photo, skill level, philanthropic causes).
+- **Smooth Transition**: Guide new users to the Home/Feed, Hubs, or Lifestyle Dashboard so they can start engaging immediately.
+- **AI & Smart Matching (Optional)**: If enabled early, show how interest selection feeds into recommended communities or buddy matching.
 
 ---
 
 ## 2. New User Onboarding Flow
 
 ### 2.1 Entry & Sign-Up
-- **Welcome Screen:**  
-  - A visually appealing splash screen with our brand logo and a brief tagline (e.g., “Transform how you live, connect, and play”).
-  - Clear CTA: “Get Started.”
+- **Welcome Screen**  
+  - Show brand logo and tagline (“Transform how you live, connect, and thrive”).  
+  - Clear CTA: “Get Started” or “Join Now.”
 
-- **Sign-Up Methods:**
-  - Offer multiple options: email/password, phone with OTP, and social logins (Google, Apple, etc.).
-  - **Error Handling:** Provide clear inline messages if sign-up fails (e.g., “OTP didn’t arrive? Try again or use email sign-up.”).
+- **Sign-Up Methods**  
+  - Options: email/password, phone/OTP, social logins (Google, Apple, etc.).  
+  - **Error Handling**: Clear inline messages for invalid credentials, OTP timeouts, or network issues.
 
-### 2.2 Profile Creation
-- **Basic Profile Setup:**  
-  - Collect essential information: Name, Profile Picture (optional at first), and a brief bio.
-  - **Location Request:** Ask for location permission to suggest local events and Hubs. Include a short explanation: “We use your location to show nearby events.”
-  
-- **Interest Selection:**
-  - Present the initial 5 Hubs (Soccer, Volleyball, Tennis, Surf, Running) in a clean, visual layout.
-  - Allow users to select interests or skip this step (with the option to add it later via the Lifestyle Dashboard).
+### 2.2 Basic Profile & Permissions
+- **Profile Setup**  
+  - Minimal fields: Name, optional photo, short bio.  
+  - [User Profile & Settings](User-Profile-&-Settings) doc for advanced preferences (notification toggles, privacy, etc.).
+- **Location Request** (Optional)  
+  - Explain local events discovery: “We use your location to suggest nearby events/hubs.”  
+  - If denied, user can still explore the app with broad suggestions.
 
-### 2.3 Onboarding Tutorial & Guided Tour
-- **Interactive Onboarding Tour:**
-  - Provide a brief walkthrough highlighting core features:
-    - How to create and join activities.
-    - An overview of the Hub & Community structure.
-    - Introduction to the Activity Builder and the in-app chat.
-  - Use tooltips and concise pop-ups (first-time only) to guide users.
+### 2.3 Interest Selection
+- **Hubs Overview**  
+  - Show 4-5 main Hubs (Soccer, Volleyball, Tennis, Surf, Running) or more if your MVP includes others.  
+  - If philanthropic or family flows are part of MVP, optionally mention them here, e.g., “Community Volunteering,” “Family-Friendly Activities.”
+- **User Choice**  
+  - Let users pick or skip. If skipped, a general feed is shown; AI might still prompt them later to set interests.
 
-### 2.4 Finalizing Onboarding
-- **Confirmation Screen:**
-  - A friendly “Welcome to Lifestyle Hub!” message.
-  - Suggestions for next steps:
-    - “Join an Activity” or “Explore Your Hubs.”
-    - Optionally, prompt to complete or edit additional profile details later.
+### 2.4 Optional Onboarding Tour
+- **Guided Tour**  
+  - Brief walkthrough of core features: Activity creation, Communities vs. Groups, Chat, and the **Lifestyle Dashboard** (if included).  
+  - Use tooltips or a one-time overlay for first-time clarity.
+
+### 2.5 Finalizing Onboarding
+- **Confirmation Screen**  
+  - “Welcome to Lifestyle Hub!” with next steps: “Join an Activity,” “Explore Your Hubs,” or “Complete Profile.”  
+  - A short summary of newly enabled features (e.g., AI suggestions or philanthropic event prompts if you have them from day one).
 
 ---
 
 ## 3. Returning User Flow
 
-### 3.1 App Launch & Home Screen
-- **Seamless Sign-In:**
-  - If already authenticated, users are routed directly to the Home/Explore feed.
-  - Quick reminders for upcoming events appear on the Lifestyle Dashboard.
-  
-### 3.2 Re-Engagement
-- **Contextual Onboarding Tips:**  
-  - For returning users who haven’t completed all profile elements, gentle prompts appear (e.g., “Add your interests to get personalized activity suggestions”).
-- **Feature Updates:**  
-  - If new features are introduced, show a brief overlay or tool-tip summarizing the updates.
+### 3.1 App Launch & Home/Feed
+- **Seamless Sign-In**  
+  - If token-based auth is valid, drop them directly into the Feed or their **Lifestyle Dashboard**.  
+  - Quick snippet of upcoming events or personal stats.
+
+### 3.2 Re-Engagement & Updates
+- **Contextual Reminders**  
+  - If a user hasn’t set a profile photo or skill level, show a gentle prompt: “Add more info to personalize your feed.”
+- **Feature Highlights**  
+  - If new features (like advanced chat or philanthropic challenges) roll out, show a tooltip or banner.
 
 ---
 
-## 4. Flow Diagrams & Wireframes
+## 4. Expanded Flow Elements
 
-- **Visual User Flow Chart:**  
-  - Include a diagram that maps out the entire user journey—from launching the app, signing up, setting up a profile, selecting interests, to exploring activities and joining groups.
-  - *(Link to detailed diagram in our repository or attach an image here.)*
+### 4.1 Family/Youth Flows (Optional)
+- **Parental Setup**  
+  - If family support is part of MVP, let parents create child sub-accounts or manage youth event permissions.  
+  - Summarize in the user’s [Profile & Settings](User-Profile-&-Settings) page or during onboarding.
 
-- **Screen Mockups:**  
-  - Provide wireframes or high-fidelity mockups of each step.  
-  - Ensure that designers and developers have a consistent visual reference.
+### 4.2 Philanthropic Interests (Optional)
+- **Cause Selection**  
+  - Prompt if user wants to see cause-based events or “volunteer opportunities,” linking to philanthropic communities.  
+- **Skip or Engage**  
+  - If not interested, user can proceed with standard Hubs or events.
 
----
-
-## 5. Metrics & Success Criteria
-
-- **Onboarding Completion Rate:**  
-  - Target: At least 70-80% of new users should complete the onboarding process.
-  
-- **Time to Onboard:**  
-  - Aim for users to finish basic onboarding within 2 minutes.
-
-- **Interest Selection Engagement:**  
-  - Track the percentage of users who select at least one interest during onboarding.
-
-- **Drop-Off Analysis:**  
-  - Identify which steps have the highest abandonment rates and iterate based on feedback.
-
-- **User Satisfaction Surveys:**  
-  - Post-onboarding survey questions to measure ease-of-use and clarity.
+### 4.3 AI & Smart Matching (If MVP)
+- **Early Setup**  
+  - If you plan day-one AI suggestions, mention how user location, skill level, or philanthropic preference might feed personalized event recommendations.  
+  - This can be introduced in a short note: “Want recommended buddies or events? Let us know your skill level, schedule, etc.”
 
 ---
 
-## 6. Error Handling & Edge Cases
+## 5. Flow Diagrams & Wireframes
 
-- **Incomplete Onboarding:**  
-  - If a user exits mid-onboarding, their progress is saved so they can resume later.
-- **Network Failures:**  
-  - Inform users clearly if a network issue prevents sign-up or profile saving, and offer retry options.
-- **Privacy Denials:**  
-  - If location or other permissions are denied, provide alternate instructions that still allow the user to explore the app’s features.
-
----
-
-## 7. References & Documentation Updates
-
-- **Decision Log:**  
-  - For deeper insight into our choices for onboarding flows, please refer to the [Decision Log](Decision-Log) page. (e.g., DEC-005 details our approach to interest selection.)
-- **Changelog/Version Control:**  
-  - To see recent updates to the onboarding process and any adjustments made based on testing, visit [Changelog/Version-Control](Changelog/Version-Control).
+- **Visual User Flow Chart**  
+  - Show from app launch → sign-up → profile basic → interest selection → optional extra steps → feed.  
+  - Diagram references each decision point (skip/complete?).  
+- **Screen Mockups**  
+  - Provide wireframes or hi-fi designs for each onboarding step, ensuring a consistent user experience.
 
 ---
 
-## 8. Final Thoughts
+## 6. Metrics & Success Criteria
 
-Effective onboarding is critical to ensuring that users understand the value of Lifestyle Hub from their very first interaction. By providing a swift, intuitive, and engaging onboarding experience, we enable users to dive directly into managing and experiencing real-world activities. This iterative process, coupled with ongoing user feedback, will guide us toward continually refining and enhancing the onboarding process.
+- **Onboarding Completion**: 70–80% of sign-ups ideally finish the process.  
+- **Time to Complete**: Under 2 minutes for essential steps, additional time optional for deeper profile settings.  
+- **Interest Selection Rate**: Track how many pick at least one Hub or philanthropic cause.  
+- **Drop-Off Analysis**: Which screens lose users? Iterate flows accordingly.  
+- **Post-Onboarding Engagement**: How many newly onboarded users join or create an activity within 24 hours?
 
-*For additional details or to explore user flow diagrams, please refer to the [Onboarding & User Flows Diagrams](Onboarding-&-User-Flows-Diagrams) page (if available).*
+---
+
+## 7. Error Handling & Edge Cases
+
+- **Mid-Onboarding Exit**  
+  - Save partial data so user can resume.  
+- **Network Failures**  
+  - Provide retry or offline mode if feasible.  
+- **Skipped Profile Info**  
+  - Users can always fill details later in [User Profile & Settings](User-Profile-&-Settings).
+
+---
+
+## 8. References & Next Steps
+
+- **[User Profile & Settings](User-Profile-&-Settings)**: For advanced profile fields, notification controls, parental settings, etc.  
+- **[Lifestyle Dashboard & Personal Tools](Lifestyle-Dashboard-&-Personal-Tools)**: If part of MVP, see how newly onboarded data feeds user goals and event scheduling.  
+- **[AI & Smart Matching](AI-&-Smart-Matching)**: Expand how user inputs (location, skill, philanthropic preference) fuel personalized suggestions.  
+- **[Decision Log](Decision-Log)**: For rationale behind certain onboarding prompts (like philanthropic or parental controls).  
+- **[Changelog/Version-Control](Changelog/Version-Control)**: Track any updates to these flows as we gather feedback.
+
+---
+
+## 9. Final Thoughts
+
+**Onboarding** is a user’s first impression—**clarity, speed, and optional customization** are key to hooking them into Lifestyle Hub’s rich ecosystem. Whether you’re focusing on core sports hubs or introducing philanthropic and family features from day one, a **flexible, welcoming** flow ensures users grasp the platform’s **value** and can **immediately** start discovering activities, connecting with others, and building a **healthier, more balanced** lifestyle.
+
+> For deeper technical details on storing user data, see [Technical Architecture & Data Models](Technical-Architecture-&-Data-Models). For how these flows tie into multi-hub synergy or advanced expansions, check out the [Lifestyle Dashboard & Personal Tools](Lifestyle-Dashboard-&-Personal-Tools) and [AI & Smart Matching](AI-&-Smart-Matching).
 
