@@ -7,6 +7,7 @@
 ## Vision & Concepts
 * [Introduction & Vision](Introduction-&-Vision)
 * [Core Concepts](Core-Concepts)
+* [Brand Identity & Guidelines](Brand-Identity-&-Guidelines)
 
 ## Product Systems
 * [Activity & Event Systems](Activity-&-Event-Systems)
