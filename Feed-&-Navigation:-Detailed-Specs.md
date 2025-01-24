@@ -1,96 +1,130 @@
-Feed & Navigation: Detailed Specs
+# Feed & Navigation: Detailed Specs
 
-This page dives deep into our **Feed** and **Navigation** system. It builds on the high-level approach described in our [Activity & Event Systems](Activity-&-Event-Systems) and [Onboarding & User Flows](Onboarding-&-User-Flows) pages, specifying how users discover and interact with content from the moment they open the app or website.
-
----
-
-## 1. Feed Overview
-
-### 1.1 Purpose
-- **Engagement Driver**: The feed is the first screen users see and should encourage them to stay, scroll, and explore activities/events.
-- **High-Level vs. Detailed Views**: The feed provides a *teaser* for events and highlights. For deeper interaction (like joining or seeing schedules), users tap through to an event/activity detail page.
-
-### 1.2 Content Types
-1. **Activity Card (Lite)**:  
-   - Title, short description, time/date snippet, a small image or icon, and a "View" link.
-   - No large "Join" button (to avoid clutter in the feed).
-2. **Event Card (Lite)**:  
-   - Similar to Activity Card but includes "Multi-Session" or "Ticketed" indicators if applicable.
-   - A "View Schedule" or "More Info" link leads to the Event Details.
-3. **Highlight Card**:  
-   - Photos/videos from completed activities/events, with user mentions, short captions, “like/comment/share” actions.
-4. **Announcement Card** (Community/Hubs):  
-   - Brief text update from an admin or a pinned message about something happening in a Hub.
-
-### 1.3 Sorting & Personalization
-- **Default Sort**: Time-based + user interest. Activities/events coming soon are surfaced higher.  
-- **Location Factor**: If the user has location enabled, local items appear more prominently.  
-- **Sponsored** (if any): Mark them clearly, placed at intervals in the feed.
+This page dives deep into **how** users discover and interact with content from the moment they open the app or website. We separate the **Phase 1A (two-week MVP)** scope—focusing on quick access to events/activities—and **Phase 2+** expansions that introduce richer social content (highlights, social posts, advanced filtering).
 
 ---
 
-## 2. Navigation Structure
+## 1. Overview
 
-### 2.1 Main Tabs
-We recommend a bottom bar with 4-5 tabs:
-
-1. **Feed** (default screen)
-2. **Explore/Activities** (for list-based searching & filtering)
-3. **Chat** (direct access to in-app messaging)
-4. **Hubs** (optional, if you want a direct link to user’s joined Hubs)
-5. **Profile** (personal dashboard, settings, stats)
-
-*(Adjust the exact tabs to your MVP scope.)*
-
-### 2.2 Quick Access to Creation
-- **Floating Action Button (FAB)** or **“+”** in the top bar:
-  - Tapping opens a short menu for “Create Activity” or “Create Event.”
-  - This ensures consistent access from anywhere in the app.
+**Purpose**:  
+- Provide a **clear**, **intuitive** structure so users can find, create, or manage events fast—driving real-world engagement.
+- In the **two-week MVP**, keep the UI minimal: possibly a “Home” screen or “Dashboard” as the main tab with upcoming events, plus an “Explore” or “Map” for more searching.
+- For **future expansions (Phase 2+)**, we plan advanced feed content (e.g., highlights, user posts, ephemeral stories).
 
 ---
 
-## 3. Detailed Feed Mechanics
+## 2. Phase 1A (Two-Week MVP) – Minimal Navigation
 
-### 3.1 Feed Infinite Scroll
-- **Endless Scrolling**: Auto-loads older items as the user scrolls.
-- **Pull-to-Refresh**: Updates to check new highlights, events.
+### 2.1 Main Tabs (MVP)
 
-### 3.2 Card Interaction
-1. **Tap** on the card to view full details:
-   - If an **Activity Card**, open the Activity Detail page with all join/rsvp options.
-   - If an **Event Card**, open the Event Detail page with sub-session info, ticketing, volunteer roles, etc.
-   - If a **Highlight Card**, open a media viewer or post detail with comments, likes, etc.
-2. **Activity Join Flow**:
-   - If the user attempts to join from the Detail page, handle payment or capacity checks.
+We recommend **3–4** tabs for immediate simplicity:
 
-### 3.3 Optional “Social Posts”
-*(Only if you want a more social feed—otherwise keep it simple.)*
-- If you allow standard user posts (like Instagram/X style text/images), keep them visually distinct from activities and highlights, possibly labeled “User Post.”
+1. **Home** (or “Dashboard”) *(Default Screen)*  
+   - Shows the user’s upcoming events or a simple prompt if none.  
+   - Possibly also a short list of recommended or local events near them.  
+2. **Explore** (Activities/Events)  
+   - A basic list or map-based approach for broader discovery.  
+   - Minimal searching/filtering (e.g., date, location, interest if time permits).  
+3. **Chat** (Optional in 2-week MVP)  
+   - If time allows, in-app messaging for event coordination. Otherwise, skip or do a bridging approach to WhatsApp.  
+4. **Profile**  
+   - Personal settings, upcoming events, maybe a link to advanced preferences (if time permits).
+
+*(Adjust exact tabs as needed for your MVP: if you can’t implement chat now, you can do 3 tabs—Home, Explore, Profile. Or if location-based synergy is critical, consider a “Map” tab instead of “Explore.”)*
+
+### 2.2 Minimal “Feed” Concept for MVP
+
+- **Home** screen is effectively your “feed,” but instead of multi-content cards (events, highlights, user posts), it might just show:
+
+  1. **User’s upcoming events**  
+  2. **Small row** of recommended or local events (if user has location or interest data)  
+  3. A “Create Event” or “Explore More” button
+
+- **No large social feed** with highlight cards or announcements in the 2-week MVP, to avoid an empty feed problem and keep dev overhead low.
+
+### 2.3 Quick Access to Creation
+
+- **Floating Action Button (FAB)** or a “+” in the bottom nav or top bar:
+  - “Create Activity” or “Create Event”  
+  - Ensures consistent creation access from the Home or Explore screens.
 
 ---
 
-## 4. Explore & Activities Page (List Format)
+## 3. Phase 2+ – Advanced Feed & Multi-Tab Expansion
 
-### 4.1 Rationale
-- Some users prefer direct searching/filtering, especially for events/activities they might join.
-- A dedicated page with list/grid views, plus filtering by date, location, interest.
+### 3.1 Rich Social Feed
 
-### 4.2 Components
-- **Filters**: By date range, location radius, or interest category.
-- **Sorting**: By soonest start time, popularity, or distance.
-- **Result Cards**: Each row includes a small “Join Now” or “View Details” button for quick access.
+When user adoption grows:
 
-### 4.3 Integration with Feed
-- Cross-link from feed items: “See More in Explore” if the user wants a broader list beyond the short feed snippet.
+1. **Activity Card (Lite)**  
+   - Title, short description, date/time snippet.  
+   - “View” link leads to detail page.  
+2. **Event Card (Lite)**  
+   - For multi-session or ticketed events, show small icons or labels.  
+3. **Highlight Card**  
+   - Photos/videos from completed activities, “like/comment/share.”  
+4. **Announcement Card** (community/hub updates)  
+   - Display pinned messages or big announcements.
+
+**Sorting & Personalization**:
+- **User interests** + location factor = feed ordering
+- Future possibility of **sponsored** items at intervals
+
+### 3.2 Optional “Social Posts”
+
+If you want a more standard social network approach, you can let users post text/images referencing an event or location. Keep them visually distinct with a label “User Post.”
+
+### 3.3 Explore & Activities Page (Enhanced)
+
+- **Filters**: date, location radius, interest category.  
+- **Sorting**: soonest start time, popularity, or distance.  
+- Possibly add advanced toggles (like “Free vs. Paid,” “Beginner vs. Intermediate”).
 
 ---
 
-## 5. Examples of Code Generation Prompts
+## 4. Detailed Mechanics & Navigation Flows
 
-For devs using AI-driven IDEs:
+### 4.1 Infinite Scroll & Pull-to-Refresh (Phase 2+)
 
-1. **Feed Screen & Card Layout**  
-   ```plaintext
-   "Generate a React Native screen named 'FeedScreen' with an infinite scrolling FlatList. 
-   Each item can be 'ActivityCardLite', 'EventCardLite', 'HighlightCard', or 'AnnouncementCard'. 
-   OnPress of any card, navigate to 'DetailScreen' with the corresponding item data."
+- For a heavier feed, implement endless scrolling.  
+- Let users pull to refresh new events/highlights.
+
+### 4.2 Card Interaction
+
+- **Tap** a card → detail page for join/rsvp, or highlight detail for photos.  
+- For multi-session events, “More Info” leads to sub-event schedules and roles.
+
+### 4.3 Emphasizing MVP vs. Future
+
+**Phase 1A (Two-Week MVP)**:
+- **Home** screen = minimal “Upcoming events near you,” “Create event,” or “Explore.”  
+- Possibly no highlight or announcement cards to avoid an empty feed.  
+- A basic “Explore” tab for listing events or using a map.
+
+**Phase 2+**:
+- Introduce ephemeral stories, highlight cards, advanced feed sorting.  
+- Let user “like” or “comment” on highlights.  
+- Add announcements or user posts for a more social feed.
+
+---
+
+## 5. Branding & UI
+
+**Phase 1A (MVP)**:
+- Keep brand color usage in the nav bar or **FAB**.  
+- Minimal arcs/waves in the Home screen background if time permits.  
+- CTAs (buttons) in brand accent (purple). Less emphasis on social icons (like, comment) until advanced feed is added.
+
+**Phase 2+**:
+- Implement more playful wave backgrounds, dynamic feed transitions, micro-interactions on highlight cards, pinned stories row, etc.
+
+---
+
+## 6. Code Generation Examples
+
+For devs using AI-driven IDE prompts:
+
+```plaintext
+"Generate a React Native 'HomeScreen' that displays the user’s upcoming events in a flat list. 
+If no events, show a 'No upcoming events – create one!' message. 
+Add a floating action button for 'create activity' action."
