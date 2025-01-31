@@ -1,130 +1,164 @@
-# Feed & Navigation: Detailed Specs
+# Home & Navigation: Detailed Specs
 
-This page dives deep into **how** users discover and interact with content from the moment they open the app or website. We separate the **Phase 1A (two-week MVP)** scope—focusing on quick access to events/activities—and **Phase 2+** expansions that introduce richer social content (highlights, social posts, advanced filtering).
+In our two-week MVP, we replace the idea of a standalone “feed” with a **Home (Lifestyle Hub Dashboard)** screen—focusing on each user’s **personal** overview: joined Hubs, upcoming events, and quick lifestyle actions. We’ll introduce a more robust social feed (e.g., highlights, user posts) in **future phases** once the user base can sustain daily content.
 
 ---
 
 ## 1. Overview
 
-**Purpose**:  
-- Provide a **clear**, **intuitive** structure so users can find, create, or manage events fast—driving real-world engagement.
-- In the **two-week MVP**, keep the UI minimal: possibly a “Home” screen or “Dashboard” as the main tab with upcoming events, plus an “Explore” or “Map” for more searching.
-- For **future expansions (Phase 2+)**, we plan advanced feed content (e.g., highlights, user posts, ephemeral stories).
+**Purpose**  
+- Provide a **Home** screen (Lifestyle Hub Dashboard) for immediate lifestyle control: see joined Hubs, upcoming events, quick actions, etc.  
+- Keep navigation **simple** for the MVP, ensuring users can find or create events easily without facing an empty feed.  
+- Plan for future expansions that add a full social feed, ephemeral stories, or advanced highlight reels once user adoption grows.
+
+### 1.1 Phase 1A (Two-Week MVP)
+
+- **Home (Lifestyle Hub Dashboard)** as the main tab, showing:
+  1. Hubs the user joined, with minimal stats (e.g., upcoming events count).  
+  2. Upcoming events or a zero-state prompt if none.  
+  3. Quick create/“Explore” shortcuts.
+
+- **Explore** tab for event browsing (list or map).  
+- **Optional** Chat tab if dev time allows, or skip for now.  
+- **Profile** tab or top avatar for user settings, advanced fields.
+
+### 1.2 Phase 2+ (Future)
+
+- Dedicated **social feed** tab for multi-content cards: highlights, ephemeral stories, user announcements.  
+- Advanced ephemeral content, “like/comment” features, or pinned announcements in the “Home” screen once enough user content exists daily.
 
 ---
 
-## 2. Phase 1A (Two-Week MVP) – Minimal Navigation
+## 2. Home (Lifestyle Hub Dashboard)
 
-### 2.1 Main Tabs (MVP)
+### 2.1 MVP Layout
 
-We recommend **3–4** tabs for immediate simplicity:
+1. **Greeting & Basic User Info**  
+   - “Hey [Name]! Let’s shape your lifestyle today.”  
+   - Possibly show user’s location or city if relevant.
 
-1. **Home** (or “Dashboard”) *(Default Screen)*  
-   - Shows the user’s upcoming events or a simple prompt if none.  
-   - Possibly also a short list of recommended or local events near them.  
-2. **Explore** (Activities/Events)  
-   - A basic list or map-based approach for broader discovery.  
-   - Minimal searching/filtering (e.g., date, location, interest if time permits).  
-3. **Chat** (Optional in 2-week MVP)  
-   - If time allows, in-app messaging for event coordination. Otherwise, skip or do a bridging approach to WhatsApp.  
+2. **Joined Hubs**  
+   - A horizontal row or small list of each Hub (Soccer, Volleyball, etc.) with minimal stats: “2 events upcoming,” “3 new members,” etc.  
+   - If user joined no hubs, show a “Join a Hub” CTA.
+
+3. **Upcoming Events**  
+   - List the user’s next 1–3 events. Tapping an event → detail page.  
+   - If none, “No upcoming events—create or explore now!” button.
+
+4. **Quick Actions**  
+   - “+” button or simple CTA: “Create Activity” or “Explore.”  
+   - Possibly a “Manage Hubs” link if user wants to add or remove interests.
+
+**Branding**:  
+- Minimal wave or arc shape in the top banner, brand purple accent for headings or highlight texts.  
+- Keep text approachable, “You have 2 events this week!” or “Hurry, 1 day left to join Sunday’s run!”
+
+### 2.2 Future Enhancements on Home
+
+1. **Lifestyle Metrics**  
+   - e.g., “Goal: 3 running sessions this week,” or “You’ve attended 2 events in Soccer Hub.”  
+2. **Highlight Reels**  
+   - A short row of recent user-generated highlights from their Hubs, if ephemeral or social feed is introduced.  
+3. **Pinned Stories**  
+   - If ephemeral content is added, top row for short daily user or Hub stories.
+
+---
+
+## 3. Navigation Tabs
+
+### 3.1 MVP Tab Layout
+
+1. **Home (Lifestyle Hub Dashboard)**  
+   - Default screen with user’s Hubs + upcoming events.  
+2. **Explore**  
+   - Basic event listing or map to find local events.  
+3. **(Optional) Chat**  
+   - If dev resources allow, let users coordinate in-app. Otherwise skip to Phase 2.  
 4. **Profile**  
-   - Personal settings, upcoming events, maybe a link to advanced preferences (if time permits).
+   - Minimal user info, advanced settings, or “Manage Hubs.”
 
-*(Adjust exact tabs as needed for your MVP: if you can’t implement chat now, you can do 3 tabs—Home, Explore, Profile. Or if location-based synergy is critical, consider a “Map” tab instead of “Explore.”)*
+*(If you want to keep it at 3 tabs, put Profile behind a top avatar or in a side menu. Adjust for dev simplicity.)*
 
-### 2.2 Minimal “Feed” Concept for MVP
+### 3.2 Future “Feed” Tab (Phase 2+)
 
-- **Home** screen is effectively your “feed,” but instead of multi-content cards (events, highlights, user posts), it might just show:
-
-  1. **User’s upcoming events**  
-  2. **Small row** of recommended or local events (if user has location or interest data)  
-  3. A “Create Event” or “Explore More” button
-
-- **No large social feed** with highlight cards or announcements in the 2-week MVP, to avoid an empty feed problem and keep dev overhead low.
-
-### 2.3 Quick Access to Creation
-
-- **Floating Action Button (FAB)** or a “+” in the bottom nav or top bar:
-  - “Create Activity” or “Create Event”  
-  - Ensures consistent creation access from the Home or Explore screens.
+- **Social Feed** with cards for event highlights, user posts, ephemeral stories.  
+- Possibly integrated ephemeral stories on top if you prefer an Instagram-like approach or a separate tab for big “video feed” expansions.
 
 ---
 
-## 3. Phase 2+ – Advanced Feed & Multi-Tab Expansion
+## 4. Explore/Activities
 
-### 3.1 Rich Social Feed
+### 4.1 MVP Approach
 
-When user adoption grows:
+1. **List or Map**  
+   - Show upcoming events near user’s city, sorted soonest. Possibly a date or interest filter if time allows.  
+2. **Tap → Event Detail**  
+   - Title, date/time, location, capacity, fee if any, “Join” or “RSVP.”  
+3. **Minimal Branding**  
+   - Keep brand color for highlight text, wave backgrounds in the header if you can.  
+4. **Optional**: If location-based synergy is crucial, consider a map with event pins.
 
-1. **Activity Card (Lite)**  
-   - Title, short description, date/time snippet.  
-   - “View” link leads to detail page.  
-2. **Event Card (Lite)**  
-   - For multi-session or ticketed events, show small icons or labels.  
-3. **Highlight Card**  
-   - Photos/videos from completed activities, “like/comment/share.”  
-4. **Announcement Card** (community/hub updates)  
-   - Display pinned messages or big announcements.
+### 4.2 Future
 
-**Sorting & Personalization**:
-- **User interests** + location factor = feed ordering
-- Future possibility of **sponsored** items at intervals
-
-### 3.2 Optional “Social Posts”
-
-If you want a more standard social network approach, you can let users post text/images referencing an event or location. Keep them visually distinct with a label “User Post.”
-
-### 3.3 Explore & Activities Page (Enhanced)
-
-- **Filters**: date, location radius, interest category.  
-- **Sorting**: soonest start time, popularity, or distance.  
-- Possibly add advanced toggles (like “Free vs. Paid,” “Beginner vs. Intermediate”).
+- Rich filtering (skill levels, cost range, free vs. paid, distance).  
+- Sponsor events pinned at top, trending events.  
+- Possibly ephemeral story integration for events.
 
 ---
 
-## 4. Detailed Mechanics & Navigation Flows
+## 5. Detailed Mechanics
 
-### 4.1 Infinite Scroll & Pull-to-Refresh (Phase 2+)
+### 5.1 Home Mechanics
 
-- For a heavier feed, implement endless scrolling.  
-- Let users pull to refresh new events/highlights.
+- **Scrolling**: If user has many events or hubs, let them scroll.  
+- **Zero-States**: 
+  - No hubs? “Join a Hub.”  
+  - No upcoming events? “Create or see what’s happening.”
 
-### 4.2 Card Interaction
+### 5.2 Explore Mechanics
 
-- **Tap** a card → detail page for join/rsvp, or highlight detail for photos.  
-- For multi-session events, “More Info” leads to sub-event schedules and roles.
+- **Simple Filter**: If time, let user pick date range or interest. Otherwise, purely chronological.  
+- **Tapping an Event**: Detailed page with “Join” or “Pay,” if transaction flow is integrated.
 
-### 4.3 Emphasizing MVP vs. Future
+### 5.3 Future Social/Feed Mechanics (Phase 2+)
 
-**Phase 1A (Two-Week MVP)**:
-- **Home** screen = minimal “Upcoming events near you,” “Create event,” or “Explore.”  
-- Possibly no highlight or announcement cards to avoid an empty feed.  
-- A basic “Explore” tab for listing events or using a map.
-
-**Phase 2+**:
-- Introduce ephemeral stories, highlight cards, advanced feed sorting.  
-- Let user “like” or “comment” on highlights.  
-- Add announcements or user posts for a more social feed.
+- Infinite scrolling feed with highlight cards, ephemeral story row, pinned announcements.  
+- Likes, comments, advanced chat threads.  
+- Possibly sponsor placements or promotional banners.
 
 ---
 
-## 5. Branding & UI
+## 6. MVP vs. Future Features
 
-**Phase 1A (MVP)**:
-- Keep brand color usage in the nav bar or **FAB**.  
-- Minimal arcs/waves in the Home screen background if time permits.  
-- CTAs (buttons) in brand accent (purple). Less emphasis on social icons (like, comment) until advanced feed is added.
+### 6.1 Phase 1A (2-Week MVP)
 
-**Phase 2+**:
-- Implement more playful wave backgrounds, dynamic feed transitions, micro-interactions on highlight cards, pinned stories row, etc.
+- **Home** = user’s Hubs + upcoming events + quick CTA.  
+- **Explore** for discovering public events.  
+- (Optional) Chat & minimal Profile.  
+- **No** large social feed or ephemeral stories to avoid empty content.
+
+### 6.2 Phase 2+ (Future)
+
+- **Dedicated “Feed”** tab with highlight reels, user posts, ephemeral stories, pinned announcements.  
+- More advanced “Lifestyle Metrics,” skill progression, philanthropic expansions.  
+- Multi-layered location filters and sponsor placements in Explore.
 
 ---
 
-## 6. Code Generation Examples
+## 7. Brand Identity & Style
 
-For devs using AI-driven IDE prompts:
+### 7.1 MVP
 
-```plaintext
-"Generate a React Native 'HomeScreen' that displays the user’s upcoming events in a flat list. 
-If no events, show a 'No upcoming events – create one!' message. 
-Add a floating action button for 'create activity' action."
+- Keep it **clean**: brand arcs or waves at top of Home.  
+- Purple accent for headings, CTA buttons. 
+- Friendly text: “Design your lifestyle,” “2 upcoming events,” etc.
+
+### 7.2 Future
+
+- Deeper animations, ephemeral story transitions, micro-interactions, sponsor banners.
+
+---
+
+## 8. Conclusion
+
+**By calling the default screen “Home” (Lifestyle Hub Dashboard)** and populating it with **Hubs** the user is in plus a short list of upcoming events, you **fulfill** the name “Lifestyle Hub” from day one—helping users “design their lifestyle” through quick oversight of their community involvement and next activities. The **Explore** tab addresses broader event discovery. A full feed with social content (user highlights, ephemeral stories) can be **introduced** in Phase 2+ once your community grows and you have enough user-driven content for it to feel vibrant. This ensures your MVP remains **focused**, **actionable**, and consistent with the “Lifestyle Hub” brand vision.
